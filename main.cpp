@@ -26,3 +26,5 @@ int main(int argc, char *argv[])
     w.drawBoard(6);
 
     return a.exec();
+
+}
