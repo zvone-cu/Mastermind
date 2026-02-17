@@ -1,4 +1,4 @@
-[Mastermind Game](doku/Mastermind.png)
+![Mastermind Game](Mastermind.png)
 
 Mastermind Game
 

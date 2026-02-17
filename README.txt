@@ -1,5 +1,3 @@
-[Mastermind Game](doku/Mastermind.png)
-
 Mastermind Game
 
 This is a classic Mastermind game implemented using Qt and C++. Test your deduction skills against the computer to crack the secret color code!
