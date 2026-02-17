@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mastermind
+Comment=A Mastermind game created with Qt.
+Exec=Mastermind
+Icon=Mastermind
+Categories=Game;
+Terminal=false
