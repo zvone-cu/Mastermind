@@ -1,0 +1,8 @@
+*.user
+CMakelists.txt.user
+CMakelists.txt.user.*
+/build/
+/.qtcreator/
+/doku/
+
+package-lock.json
