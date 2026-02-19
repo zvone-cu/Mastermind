@@ -10,8 +10,8 @@ Mastermind is a code-breaking game where one player (the computer in this case) 
 
 The Goal: Guess the secret combination of 4 colors in the fewest possible moves.  
 
-###Gameplay:  
->1.  The computer chooses a secret code of 4 colored pegs. Colors can be repeated.  
+### Gameplay:  
+1.  The computer chooses a secret code of 4 colored pegs. Colors can be repeated.  
 2.  You make a guess by selecting 4 colors for the current row and clicking the "OK" button.  
 3.  After each guess, you receive feedback in the form of small pegs:  
     *   Black Peg: A color is correct and in the correct position.  
