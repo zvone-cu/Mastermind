@@ -48,27 +48,35 @@ This project is a graphical implementation of the classic Mastermind game. It fe
 ### Prerequisites
 
 *   Qt 6 Development Libraries: Install the necessary Qt 6 development packages.  
-    *   For Debian/Ubuntu:  
-        >sudo apt update  
-        sudo apt install build-essential cmake qt6-base-dev  
+    *   By using official installer (recommended):  
+        - Go to open source installer version, at [opensource qt installer](https://www.qt.io/development/download-qt-installer-oss), pick your OS, download installer,
+        - run and follow install instructions  
+        linux:  
+         chmod u+x  qt-online-installer-linux-x64-4.10.0.run  
+         ./qt-online-installer-linux-x64-4.10.0.run  
         
-*   CMake: Already included in build-essential.  
+     
+    *   Manualy, example for Debian/Ubuntu:  
+        >sudo apt update  
+        sudo apt install build-essential cmake qt6-base-dev  qt6-tools-dev  
 
 ### Building on Linux (Ubuntu/Debian-based)
 
 1.  Clone the repository:  
-    >git clone https://github.com/yourusername/Mastermind.git  
+    >git clone  [https://gitlab.com/zvone.cu/Mastermind.git](https://gitlab.com/zvone.cu/Mastermind.git)  
     cd Mastermind  
     
 2.  Create a build directory and configure CMake:  
     >mkdir build  
     cd build  
-    cmake ..  
+    cmake ..     
+    *(add path to Qt if you manually installed QT:  -DCMAKE_PREFIX_PATH=~/Qt/6.x.x/gcc_64 or /opt/Qt/6.x.x/gcc_64 if you installed it globally with root )*
     
 3.  Compile the application:  
     >cmake --build .  
     
-After successful compilation, the executable will be located in the build directory.  
+>After successful compilation, the executable will be located in the build directory.  
+  You can also use Qt_creator IDE to automatize this tasks, if you installed it with official installer in previous step
 
 ## How to Deploy  
 
@@ -78,7 +86,7 @@ linuxdeployqt is a tool that helps bundle Qt applications into self-contained Ap
 
 1.  Download linuxdeployqt:  
     
-    >wget https://github.com/probonopd/linuxdeployqt/releases/download/continuous/linuxdeployqt-continuous-x86_64.AppImage  
+    >wget [https://github.com/probonopd/linuxdeployqt/releases/download/continuous/linuxdeployqt-continuous-x86_64.AppImage](https://github.com/probonopd/linuxdeployqt/releases/download/continuous/linuxdeployqt-continuous-x86_64.AppImage)  
     chmod a+x linuxdeployqt-continuous-x86_64.AppImage  
     
 2.  Run linuxdeployqt on your executable:  
@@ -89,6 +97,7 @@ linuxdeployqt is a tool that helps bundle Qt applications into self-contained Ap
     This command will analyze your Mastermind executable, collect all its dependencies (Qt libraries, plugins, etc.), and bundle them into a single Mastermind-<arch>.AppImage file in your build directory.  
 
     Note: You might need to specify the Qt plugins directory if linuxdeployqt fails to find them automatically. E.g., linuxdeployqt Mastermind -appimage -qmldir=/path/to/Qt/6.x.x/gcc_64/qml. For simple widget applications, it usually works out of the box.  
+    For detailed instructions you can read in [linuxdeployqt](https://github.com/probonopd/linuxdeployqt)
 
 ### Windows with windeployqt
 
@@ -106,10 +115,10 @@ Advantages of MinGW over MSVC for Qt Deployment:
 
 1.  Build the application: Ensure your application is built in Release mode using a MinGW 64-bit kit in Qt Creator or from the command line with CMake.  
     
-    Example for command line build (assuming build directory is 'build-mingw')  
-    >cd build-mingw  
-    cmake -DCMAKE_BUILD_TYPE=Release ..  
-    cmake --build . --config Release  
+    Example for command line build (assuming build directory is 'build')  
+    >cd build
+    cmake ..  
+    cmake --build .   
     
     Your Mastermind.exe will be located in the build output directory (e.g., build-mingw/Release/Mastermind.exe or build-mingw/Mastermind.exe).  
 
