@@ -120,13 +120,13 @@ Advantages of MinGW over MSVC for Qt Deployment:
     cmake ..  
     cmake --build .   
     
-    Your Mastermind.exe will be located in the build output directory (e.g., build-mingw/Release/Mastermind.exe or build-mingw/Mastermind.exe).  
+    Your Mastermind.exe will be located in the build output directory (e.g., build/Release/Mastermind.exe or build/Mastermind.exe).  
 
 2.  Run windeployqt:  
     Open the **Qt x.x.x 64-bit for Desktop (MinGW)** command prompt (available in your Start Menu under the Qt installation). Navigate to your application's executable directory and run windeployqt on your .exe file.  
     
-    Example: If your .exe is in build-mingw/Release/  
-    >cd path/to/your/project/build-mingw/Release/  
+    Example: If your .exe is in build/Release/  
+    >cd path/to/your/project/build/Release/  
     windeployqt Mastermind.exe  
     
     This command will copy all necessary Qt DLLs, plugins, and other files next to your Mastermind.exe.  
