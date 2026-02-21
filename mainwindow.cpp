@@ -545,7 +545,7 @@ void MainWindow::onRowLabelClicked(int row)
 
         QMessageBox msgBox(this);
         msgBox.setWindowTitle("Game Over");
-        msgBox.setText("You have finished the last row!");
+        msgBox.setText(QString("<span style='color: white;'>%1, you unfortunatelly failed to find the mega top secret combination!</span><br>").arg(m_playerName));
 
         // Create a pixmap to draw the secret combination (for the message box only)
         QPixmap secretPixmapForMsgBox(200, 50); // Adjust size as needed
@@ -571,7 +571,8 @@ void MainWindow::onRowLabelClicked(int row)
         secretPixmapForMsgBox.save(&buffer, "PNG"); // You can choose other formats like JPG if preferred
         QString base64Pixmap = QString::fromLatin1(byteArray.toBase64().data());
 
-        QString informativeText = "The secret combination was:<br><img src=\"data:image/png;base64," + base64Pixmap + "\"/>";
+//      QString informativeText = "The secret combination was:<br><img src=\"data:image/png;base64," + base64Pixmap + "\"/>";
+        QString informativeText = "<span style='color: white;'>The secret combination was:</span><br><br><img src=\"data:image/png;base64," + base64Pixmap + "\"/>";
         msgBox.setInformativeText(informativeText);
         msgBox.setTextFormat(Qt::RichText); // Enable HTML rendering for informative text
 
@@ -627,7 +628,7 @@ void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
                                                  "as exercise in vibe coding, using Gemini models<br><br>"
-                                                 "Version 2026.02.17.1<br><br>"
+                                                 "Version 2026.02.21.1<br><br>"
                                                  "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
@@ -680,7 +681,7 @@ void MainWindow::on_actionQuit_current_game_triggered()
     // so there's no direct member variable to access all of them.
     // For now, just disabling the slot buttons is a good start.
 
-    QMessageBox::information(this, "Game Quit", "<span style='color: white;'>The current game has been quit. The secret combination was revealed.</span>");
+    QMessageBox::information(this, "Game Quit", "<span style='color: white;'>The current game has been quit. </span><br/><span style='color: white;'>The secret combination is now revealed.</span>");
 
     // Hide the "OK" label for the active row when quitting
     if (activeRow > 0 && activeRow <= rowButtons.size() && rowButtons[activeRow - 1]) {
