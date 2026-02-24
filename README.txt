@@ -65,12 +65,11 @@ Building on Linux (Ubuntu/Debian-based)
 
   Create a build directory and configure CMake:
   mkdir build
-  cd build
-  cmake ..
+  cmake -B build -S .  
   (add path to Qt if you manually installed QT: -DCMAKE_PREFIX_PATH=~/Qt/6.x.x/gcc_64 or /opt/Qt/6.x.x/gcc_64 if you installed it globally with root )
 
   Compile the application:
-  cmake --build .
+  cmake --build build --target Mastermind
 
 After successful compilation, the executable will be located in the build directory.
 You can also use Qt_creator IDE to automatize this tasks, if you installed it with official installer in previous step
@@ -112,12 +111,11 @@ Deployment Steps (with MinGW)
 
 Build the application: Ensure your application is built in Release mode using a MinGW 64-bit kit in Qt Creator or from the command line with CMake.
 
-Example for command line build (assuming build directory is 'build')
-cd build
-cmake ..
-cmake --build .
+Example for command line build (assuming build subfolder is 'build', located in current folder)
+ cmake -B build -S .  
+ cmake --build build   
 
-Your Mastermind.exe will be located in the build output directory (e.g., build/Release/Mastermind.exe or build/Mastermind.exe).
+Your Mastermind.exe will be located in the build output directory.
 
 Run windeployqt:
 Open the Qt x.x.x 64-bit for Desktop (MinGW) command prompt (available in your Start Menu under the Qt installation). Navigate to your application's executable directory and run windeployqt on your .exe file.

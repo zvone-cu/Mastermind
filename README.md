@@ -68,12 +68,11 @@ This project is a graphical implementation of the classic Mastermind game. It fe
     
 2.  Create a build directory and configure CMake:  
     >mkdir build  
-    cd build  
-    cmake ..     
+    cmake -B build -S .     
     *(add path to Qt if you manually installed QT:  -DCMAKE_PREFIX_PATH=~/Qt/6.x.x/gcc_64 or /opt/Qt/6.x.x/gcc_64 if you installed it globally with root )*
     
 3.  Compile the application:  
-    >cmake --build .  
+    >cmake --build build 
     
 >After successful compilation, the executable will be located in the build directory.  
   You can also use Qt_creator IDE to automatize this tasks, if you installed it with official installer in previous step
@@ -90,7 +89,7 @@ linuxdeployqt is a tool that helps bundle Qt applications into self-contained Ap
     chmod a+x linuxdeployqt-continuous-x86_64.AppImage  
     
 2.  Run linuxdeployqt on your executable:  
-    Navigate to your build directory (where your Mastermind executable is located) and run:  
+Navigate to your build directory (where your Mastermind executable is located) and run:  
     
     >./linuxdeployqt-continuous-x86_64.AppImage Mastermind -appimage  
     
@@ -115,12 +114,11 @@ Advantages of MinGW over MSVC for Qt Deployment:
 
 1.  Build the application: Ensure your application is built in Release mode using a MinGW 64-bit kit in Qt Creator or from the command line with CMake.  
     
-    Example for command line build (assuming build directory is 'build')  
-    >cd build
-    cmake ..  
-    cmake --build .   
+    Example for command line build (assuming build subfolder is 'build', located in current folder)  
+    >cmake -B build -S .  
+    cmake --build build   
     
-    Your Mastermind.exe will be located in the build output directory (e.g., build/Release/Mastermind.exe or build/Mastermind.exe).  
+    Your Mastermind.exe will be located in the build output directory   
 
 2.  Run windeployqt:  
     Open the **Qt x.x.x 64-bit for Desktop (MinGW)** command prompt (available in your Start Menu under the Qt installation). Navigate to your application's executable directory and run windeployqt on your .exe file.  

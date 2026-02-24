@@ -627,8 +627,8 @@ void MainWindow::on_actionGame_rules_triggered()
 void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
-                                                 "as exercise in vibe coding, using Gemini models<br><br>"
-                                                 "Version 2026.02.21.1<br><br>"
+                                                 "mostly using vibe coding with Gemini models<br><br>"
+                                                 "Version 2026.02.24.1<br><br>"
                                                  "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
