@@ -104,7 +104,7 @@ MainWindow::MainWindow(QWidget *parent)
                         "QMenu::item:selected {"
                         "background-color: #8B4513;"
                         "}"
-                        "QMessageBox {" // Force white text for QMessageBox
+                        "QMessageBox, QDialog QPushButton, QMessageBox QPushButton {" // Force white text for QMessageBox and all dialog buttons
                         "color: white;"
                         "}"
                         "QTableWidget {" // Force white text for QTableWidget
@@ -628,7 +628,7 @@ void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
                                                  "mostly using vibe coding with Gemini models<br><br>"
-                                                 "Version 2026.02.24.1<br><br>"
+                                                 "Version 2026.03.01.1<br><br>"
                                                  "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
