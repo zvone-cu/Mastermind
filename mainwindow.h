@@ -13,6 +13,8 @@
 
 #include <optional>
 
+class PlayerTableDialog; // Forward declaration
+
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 class QPushButton;
@@ -49,6 +51,7 @@ private slots:
     void on_actionGame_rules_triggered();
     void on_actionAbout_triggered();
     void on_actionScore_table_triggered();
+    void on_actionPlayer_table_triggered(); // New slot for player table
 
 private:
     Ui::MainWindow *ui;
@@ -95,6 +98,9 @@ private:
     void displaySecretCodeInFrame();
     // Manages saving game results to the CSV file.
     std::optional<ScoreEntry> saveResultsToCsv();
+
+    // Manages saving player total results to the CSV file.
+    QPair<int, int> updatePlayerTotalResults(const QString& playerName, bool solved);
 
 };
 #endif // MAINWINDOW_H

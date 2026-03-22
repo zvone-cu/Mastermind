@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "configurationdialog.h"
 #include "qpushbutton.h"
 #include <QLabel>
 #include <QPixmap>
@@ -11,6 +12,7 @@
 #include <QRandomGenerator>
 #include <QApplication>
 #include "scoretabledialog.h"
+#include "playertabledialog.h"
 
 #include <QBuffer>
 #include <QImageWriter>
@@ -522,8 +524,14 @@ void MainWindow::onRowLabelClicked(int row)
         int minutes = (elapsedMilliseconds / 1000) / 60;
         int seconds = (elapsedMilliseconds / 1000) % 60;
 
+        QPair<int, int> totalResults = updatePlayerTotalResults(m_playerName, true); // Update and get total results
+        qDebug() << "Win: Total Solved:" << totalResults.first << ", Total Failed:" << totalResults.second;
+
+        double solvedPercent = (totalResults.first + totalResults.second > 0) ? (static_cast<double>(totalResults.first) / (totalResults.first + totalResults.second)) * 100.0 : 0.0;
+        qDebug() << "Win: Solved Percent:" << solvedPercent;
+
         QMessageBox::information(this, "Congratulations!",
-                                 QString("<span style='color: white;'>Congratulations, %1! You found the combination in %2 minutes and %3 seconds!</span>").arg(m_playerName).arg(minutes).arg(seconds));
+                                 QString("<span style='color: white;'>Congratulations, %1! You found the combination in %2 minutes and %3 seconds!</span><br><br><span style='color: white;'>Total Games: Solved=%4, Failed=%5 (%6 % Solved)</span>").arg(m_playerName).arg(minutes).arg(seconds).arg(totalResults.first).arg(totalResults.second).arg(floor(solvedPercent*10)/10));
         std::optional<ScoreEntry> newEntry = saveResultsToCsv(); // Save results on win
 
         if (newEntry) {
@@ -543,9 +551,14 @@ void MainWindow::onRowLabelClicked(int row)
         m_gameOver = true; // Game is over
         displaySecretCodeInFrame(); // Display the secret code in the dedicated frame
 
+        QPair<int, int> totalResults = updatePlayerTotalResults(m_playerName, false); // Update and get total results
+        qDebug() << "Loss: Total Solved:" << totalResults.first << ", Total Failed:" << totalResults.second;
+        double solvedPercent = (totalResults.first + totalResults.second > 0) ? (static_cast<double>(totalResults.first) / (totalResults.first + totalResults.second)) * 100.0 : 0.0;
+        qDebug() << "Loss: Solved Percent:" << solvedPercent;
+
         QMessageBox msgBox(this);
         msgBox.setWindowTitle("Game Over");
-        msgBox.setText(QString("<span style='color: white;'>%1, you unfortunatelly failed to find the mega top secret combination!</span><br>").arg(m_playerName));
+        msgBox.setText(QString("<span style='color: white;'>%1, you unfortunatelly failed to find the mega top secret combination!</span><br><br><span style='color: white;'>Total Games: Solved=%2, Failed=%3 (%4 % Solved)</span>").arg(m_playerName).arg(totalResults.first).arg(totalResults.second).arg(floor(solvedPercent*10)/10));
 
         // Create a pixmap to draw the secret combination (for the message box only)
         QPixmap secretPixmapForMsgBox(200, 50); // Adjust size as needed
@@ -628,7 +641,7 @@ void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
                                                  "mostly using vibe coding with Gemini models<br><br>"
-                                                 "Version 2026.03.01.1<br><br>"
+                                                 "Version 2026.03.22.1<br><br>"
                                                  "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
@@ -648,6 +661,19 @@ void MainWindow::on_actionScore_table_triggered()
     ScoreTableDialog dialog(this);
     connect(&dialog, &ScoreTableDialog::gameRecordSelected, this, &MainWindow::reconstructBoardFromRecord);
     dialog.loadScores(m_entropy);
+    dialog.exec();
+}
+
+void MainWindow::on_actionPlayer_table_triggered()
+{
+    QFile file(getPlayersTotalResultsFilePath());
+
+    if (!file.exists()) {
+        QMessageBox::information(this, "Player Table", "<span style='color: white;'>No player data found. Play a game to create entries!</span>");
+        return;
+    }
+
+    PlayerTableDialog dialog(this);
     dialog.exec();
 }
 
@@ -676,17 +702,19 @@ void MainWindow::on_actionQuit_current_game_triggered()
     // Save the current game results as a "quit" scenario (effectively a loss)
     // saveResultsToCsv();
 
+    QPair<int, int> totalResults = updatePlayerTotalResults(m_playerName, false); // Update and get total results
+    qDebug() << "Quit Game: Total Solved:" << totalResults.first << ", Total Failed:" << totalResults.second;
+    double solvedPercent = (totalResults.first + totalResults.second > 0) ? (static_cast<double>(totalResults.first) / (totalResults.first + totalResults.second)) * 100.0 : 0.0;
+    qDebug() << "Quit Game: Solved Percent:" << solvedPercent;
+
+
     // You might also want to disable the row buttons
     // However, currently, row buttons are created dynamically inside drawBoard
     // so there's no direct member variable to access all of them.
     // For now, just disabling the slot buttons is a good start.
 
-    QMessageBox::information(this, "Game Quit", "<span style='color: white;'>The current game has been quit. </span><br/><span style='color: white;'>The secret combination is now revealed.</span>");
+    QMessageBox::information(this, "Game Quit", QString("<span style='color: white;'>The current game has been quit. </span><br/><span style='color: white;'>The secret combination is now revealed.</span><br><br><span style='color: white;'>Total Games: Solved=%1, Failed=%2 (%3 % Solved)</span>").arg(totalResults.first).arg(totalResults.second).arg(floor(solvedPercent*10)/10));
 
-    // Hide the "OK" label for the active row when quitting
-    if (activeRow > 0 && activeRow <= rowButtons.size() && rowButtons[activeRow - 1]) {
-        rowButtons[activeRow - 1]->setVisible(false);
-    }
 }
 
 QPixmap MainWindow::createEmptySlotPixmap(const QColor &fillColor)
@@ -1047,6 +1075,54 @@ std::optional<ScoreEntry> MainWindow::saveResultsToCsv()
     } else {
         return std::nullopt;
     }
+}
+
+QPair<int, int> MainWindow::updatePlayerTotalResults(const QString& playerName, bool solved)
+{
+    const QString TOTAL_RESULTS_CSV_PATH = getPlayersTotalResultsFilePath(); // Assuming a similar helper exists or I'll define it
+    const QString CSV_HEADER = "player_name,solved,failed";
+
+    QMap<QString, QPair<int, int>> playerResults;
+
+    // 1. Read existing data
+    QFile file(TOTAL_RESULTS_CSV_PATH);
+    if (file.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream in(&file);
+        QString headerLine = in.readLine(); // Read and discard header
+        while (!in.atEnd()) {
+            QString line = in.readLine();
+            QStringList fields = line.split(',');
+            if (fields.size() == 3) {
+                playerResults[fields[0]] = qMakePair(fields[1].toInt(), fields[2].toInt());
+            }
+        }
+        file.close();
+    }
+
+    // 2. Update current player's results
+    QPair<int, int> currentResults = playerResults.value(playerName, qMakePair(0, 0));
+    if (solved) {
+        currentResults.first++; // Increment solved count
+    } else {
+        currentResults.second++; // Increment failed count
+    }
+    playerResults[playerName] = currentResults;
+
+    // 3. Write updated data back to CSV
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate)) {
+        qWarning() << "Could not open players_total_results.csv for writing:" << file.errorString();
+        return qMakePair(0, 0); // Return default if write fails
+    }
+
+    QTextStream out(&file);
+    out << CSV_HEADER << "\n";
+    for (auto it = playerResults.constBegin(); it != playerResults.constEnd(); ++it) {
+        out << it.key() << "," << it.value().first << "," << it.value().second << "\n";
+    }
+    file.close();
+
+    qDebug() << "Player total results updated for" << playerName << ": Solved=" << currentResults.first << ", Failed=" << currentResults.second;
+    return currentResults;
 }
 
 

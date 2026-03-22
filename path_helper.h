@@ -16,4 +16,14 @@ inline QString getResultsFilePath() {
     return "mastermind_results.csv";
 }
 
+inline QString getPlayersTotalResultsFilePath() {
+    const char* appImageEnv = std::getenv("APPIMAGE");
+    if (appImageEnv != nullptr) {
+        QFileInfo appImageInfo(appImageEnv);
+        return appImageInfo.dir().filePath("players_total_results.csv");
+    }
+    // Fallback for development or non-appimage execution
+    return "players_total_results.csv";
+}
+
 #endif // PATH_HELPER_H

@@ -36,10 +36,10 @@
        </size>
       </property>
       <property name="frameShape">
-       <enum>QFrame::StyledPanel</enum>
+       <enum>QFrame::Shape::StyledPanel</enum>
       </property>
       <property name="frameShadow">
-       <enum>QFrame::Raised</enum>
+       <enum>QFrame::Shadow::Raised</enum>
       </property>
       <layout class="QHBoxLayout" name="horizontalLayout"/>
      </widget>
@@ -73,6 +73,7 @@
     <property name="title">
      <string>Help</string>
     </property>
+    <addaction name="actionPlayer_table"/>
     <addaction name="actionScore_table"/>
     <addaction name="actionGame_rules"/>
     <addaction name="actionAbout"/>
@@ -114,6 +115,11 @@
   <action name="actionQuit_current_game">
    <property name="text">
     <string>Quit current game</string>
+   </property>
+  </action>
+  <action name="actionPlayer_table">
+   <property name="text">
+    <string>Player table</string>
    </property>
   </action>
  </widget>

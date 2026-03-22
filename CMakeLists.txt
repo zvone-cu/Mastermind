@@ -55,6 +55,9 @@ set(PROJECT_SOURCES
         configurationdialog.ui
         scoretabledialog.cpp
         scoretabledialog.h
+        playertabledialog.cpp
+        playertabledialog.h
+        playertabledialog.ui
         path_helper.h
 )
 
