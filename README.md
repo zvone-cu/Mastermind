@@ -149,12 +149,15 @@ For building and deploying Qt applications on Windows, it is highly recommended 
 ### Windows
 Run Mastermind.exe from directory where you run windeployqt  
 
+## Score Table File Location
+
+The game saves its mastermind_results.csv file in the same directory as the executable.   
+ Also, total performance (ratio solved/failed games) of each player is saved in the players_total_results.csv file.   
+ 
+ 
 ## License
 
 This project is licensed under the GNU General Public License v3.0 - see the LICENSE file for details.  
 
-## Score Table File Location
 
-The game saves its mastermind_results.csv file in the same directory as the executable.   
- Also, total performance (ratio solved/failed games) of each player is saved in the players_total_results.csv file.  
 
