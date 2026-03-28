@@ -44,7 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
     , activeRow(1) // Initialize activeRow to 1, representing the first playable row.
     , m_entropy(8) // Default entropy (number of rows/guesses).
-    , m_playerName(qgetenv("USER").isEmpty() ? "Nepoznat Netko" : QString(qgetenv("USER"))) // Get player name from environment variable or use a default.
+    , m_playerName(qgetenv("USER").isEmpty() ? (qgetenv("USERNAME").isEmpty() ? "Nepoznat Netko" : QString(qgetenv("USERNAME"))) : QString(qgetenv("USER"))) // Get player name from environment variable or use a default.
     , m_boardBackgroundColor("#8B4513") // Define a standard background color for the game board elements.
 {
     // Set up the user interface by loading it from the associated .ui file.
@@ -632,6 +632,7 @@ void MainWindow::on_actionGame_rules_triggered()
 {
     QMessageBox::information(this, "Game Rules", "<span style='color: white;'>The computer has selected a secret code of 4 colors. <br>"
                                                   "You have a number of chances to guess the code.<br><br>"
+                                                  "OK button on left of each row enters current row. <br><br>"
                                                   "After each guess, you will be given feedback:<br>"
                                                   "- A black peg for each correct color in the correct position.<br>"
                                                   "- A white peg for each correct color in the wrong position.<br><br>"
@@ -641,7 +642,7 @@ void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
                                                  "mostly using vibe coding with Gemini models<br><br>"
-                                                 "Version 2026.03.22.1<br><br>"
+                                                 "Version 2026.03.28.1<br><br>"
                                                  "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
