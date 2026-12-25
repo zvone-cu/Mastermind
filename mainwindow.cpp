@@ -6,6 +6,7 @@
 #include <QPixmap>
 #include <QPainter>
 #include <QColor>
+#include <QMouseEvent>
 #include <QVBoxLayout>
 #include <QMessageBox>
 #include <QDebug>
@@ -262,6 +263,7 @@ void MainWindow::drawBoard(int entropy)
             int buttonId = i * 4 + j; // A unique ID for each button.
             slotButtons.insert(buttonId, b); // Store a pointer to the button.
             connect(b, &QPushButton::clicked, [this, buttonId]() { onPushButton(buttonId); });
+            b->installEventFilter(this);
         }
 
         // --- FEEDBACK PEGS (RIGHT SIDE) ---
@@ -332,6 +334,50 @@ void MainWindow::drawBoard(int entropy)
 
     //this->setFixedSize(this->width(), this->height());
 
+}
+
+// Event filter to handle right-clicks on the main guess slot buttons for color reset.
+bool MainWindow::eventFilter(QObject *watched, QEvent *event)
+{
+    if (event->type() == QEvent::MouseButtonPress) {
+        QMouseEvent *mouseEvent = static_cast<QMouseEvent*>(event);
+        if (mouseEvent->button() == Qt::RightButton) {
+            QPushButton *btn = qobject_cast<QPushButton*>(watched);
+            if (btn && slotButtons.values().contains(btn)) {
+                int buttonId = slotButtons.key(btn, -1);
+                if (buttonId != -1) {
+                    onPinRightClicked(buttonId);
+                    return true;
+                }
+            }
+        }
+    }
+    return QMainWindow::eventFilter(watched, event);
+}
+
+// Handles right-click on a pin in the active row to reset its color.
+void MainWindow::onPinRightClicked(int buttonId)
+{
+    // Do not allow interaction if the game is over
+    if (m_gameOver) {
+        return;
+    }
+
+    // Calculate the 1-indexed row of the clicked button.
+    int clickedRow = (buttonId / 4) + 1;
+
+    // Only allow interaction if the clicked row is the active row.
+    if (clickedRow != activeRow) {
+        qDebug() << "Attempted to right-click button in row" << clickedRow << ", but active row is" << activeRow;
+        return; // Do not reset if the row is not active.
+    }
+
+    QPushButton *btn = slotButtons.value(buttonId, nullptr);
+    if (btn) {
+        popup->hide();
+        activeSlotButton = btn;
+        onPushPopupButton(0); // Reset color (same as selecting "No Color" in popup)
+    }
 }
 
 // Slot to handle clicks on the main guess slot buttons.
@@ -641,9 +687,9 @@ void MainWindow::on_actionGame_rules_triggered()
 void MainWindow::on_actionAbout_triggered()
 {
     QMessageBox::about(this, "About Mastermind", "<span style='color: white;'>This is a Mastermind game, written in Qt C++ (https://www.qt.io/)<br>"
-                                                 "mostly using vibe coding with Gemini models<br><br>"
-                                                 "Version 2026.03.28.1<br><br>"
-                                                 "Gitlab: https://gitlab.com/zvone.cu/Mastermind.git<br><br>"
+                                                 ", using AI (gemini-3.5-flash-lite)<br><br>"
+                                                 "Version 2026.12.25.1<br><br>"
+                                                 "Github: https://github.com/zvone-cu/Mastermind<br><br>"
                                                  "Author email/paypal: zvone.cu@gmail.com</span>");
 
 }

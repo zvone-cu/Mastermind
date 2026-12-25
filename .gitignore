@@ -6,3 +6,6 @@ CMakelists.txt.user.*
 /doku/
 
 package-lock.json
+
+.gemini/
+AGENTS.md

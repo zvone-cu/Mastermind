@@ -76,6 +76,8 @@ private:
     const QColor DarkBrownBorderColor = QColor("#5C3317"); // Defines the standard color for most borders.
 
     // --- Private Methods ---
+    bool eventFilter(QObject *watched, QEvent *event) override;
+    void onPinRightClicked(int buttonId);
     // Slot for handling clicks on the main guess buttons.
     void onPushButton(int n);
     // Slot for handling clicks on the color selection popup buttons.
